@@ -5,7 +5,10 @@ import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
 import '../../core/constants/api_constants.dart';
 import '../../core/constants/app_colors.dart';
+import '../../providers/focus_provider.dart';
+import '../../providers/habit_provider.dart';
 import '../../providers/profile_provider.dart';
+import '../../providers/statistic_provider.dart';
 import '../../widgets/app_gradient_background.dart';
 import '../../widgets/loading_indicator.dart';
 
@@ -184,8 +187,8 @@ class _ProfilePageState extends State<ProfilePage> {
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 8),
-            const Text('• HP Fisik via USB (ADB Reverse): http://127.0.0.1:5000', style: TextStyle(fontSize: 11, color: AppColors.accentMint)),
-            const Text('• HP Fisik via Wi-Fi Laptop: http://192.168.18.25:5000', style: TextStyle(fontSize: 11, color: AppColors.accentGolden)),
+            const Text('• Server Cloud (Rekomendasi): https://backend-plum-psi-36.vercel.app', style: TextStyle(fontSize: 11, color: AppColors.accentMint)),
+            const Text('• Lokal via USB (ADB Reverse): http://127.0.0.1:5000', style: TextStyle(fontSize: 11, color: AppColors.accentGolden)),
             const Text('• Android Studio Emulator: http://10.0.2.2:5000', style: TextStyle(fontSize: 11, color: AppColors.textMuted)),
             const SizedBox(height: 14),
             TextField(
@@ -216,21 +219,38 @@ class _ProfilePageState extends State<ProfilePage> {
                 ApiConstants.setCustomBaseUrl(newUrl);
                 setState(() {});
                 Navigator.pop(ctx);
+                final profileProv = context.read<ProfileProvider>();
+                final statProv = context.read<StatisticProvider>();
+                final habitProv = context.read<HabitProvider>();
+                final focusProv = context.read<FocusProvider>();
                 try {
-                  final res = await http.get(Uri.parse('${ApiConstants.baseUrl}/api/health')).timeout(const Duration(seconds: 3));
+                  final res = await http.get(Uri.parse('${ApiConstants.baseUrl}/api/health')).timeout(const Duration(seconds: 5));
+                  if (!mounted) return;
+                  if (res.statusCode >= 200 && res.statusCode < 300) {
+                    profileProv.fetchProfile();
+                    statProv.fetchStatistics();
+                    habitProv.fetchHabits();
+                    focusProv.fetchSessions(limit: 4);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        backgroundColor: AppColors.surface,
+                        content: Text('Terhubung ke: ${ApiConstants.baseUrl} (${res.statusCode})', style: const TextStyle(color: AppColors.accentMint)),
+                      ),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        backgroundColor: AppColors.surface,
+                        content: Text('Server merespons HTTP ${res.statusCode} di ${ApiConstants.baseUrl}', style: const TextStyle(color: AppColors.error)),
+                      ),
+                    );
+                  }
+                } catch (e) {
                   if (!mounted) return;
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       backgroundColor: AppColors.surface,
-                      content: Text('Terhubung ke: ${ApiConstants.baseUrl} (${res.statusCode})', style: const TextStyle(color: AppColors.accentMint)),
-                    ),
-                  );
-                } catch (_) {
-                  if (!mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      backgroundColor: AppColors.surface,
-                      content: Text('Base URL diubah ke: ${ApiConstants.baseUrl}', style: const TextStyle(color: AppColors.accentMint)),
+                      content: Text('Gagal terhubung ke ${ApiConstants.baseUrl}: $e', style: const TextStyle(color: AppColors.error)),
                     ),
                   );
                 }

@@ -4,6 +4,9 @@ import 'package:fl_chart/fl_chart.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/constants/api_constants.dart';
 import '../../models/statistic_summary.dart';
+import '../../providers/focus_provider.dart';
+import '../../providers/habit_provider.dart';
+import '../../providers/profile_provider.dart';
 import '../../providers/statistic_provider.dart';
 import '../../widgets/app_gradient_background.dart';
 import '../../widgets/loading_indicator.dart';
@@ -55,7 +58,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
                 enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.accentCoral)),
-                hintText: 'http://127.0.0.1:5000',
+                hintText: ApiConstants.defaultBaseUrl,
                 hintStyle: const TextStyle(color: AppColors.textMuted),
               ),
             ),
@@ -64,8 +67,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
               spacing: 8,
               runSpacing: 8,
               children: [
+                _buildPresetChip('Cloud (Vercel)', ApiConstants.defaultBaseUrl, controller),
                 _buildPresetChip('USB (127.0.0.1)', 'http://127.0.0.1:5000', controller),
-                _buildPresetChip('Wi-Fi Laptop', 'http://192.168.18.25:5000', controller),
                 _buildPresetChip('Emulator', 'http://10.0.2.2:5000', controller),
               ],
             ),
@@ -83,6 +86,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ApiConstants.setCustomBaseUrl(newUrl);
                 Navigator.pop(ctx);
                 context.read<StatisticProvider>().fetchStatistics();
+                context.read<ProfileProvider>().fetchProfile();
+                context.read<HabitProvider>().fetchHabits();
+                context.read<FocusProvider>().fetchSessions(limit: 4);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     backgroundColor: AppColors.surface,

@@ -36,72 +36,46 @@ class ApiClient {
     return uri;
   }
 
-  // GET Request
-  static Future<dynamic> asyncGet(String endpoint, [Map<String, dynamic>? queryParams]) async {
+  // Shared request runner to avoid duplicating timeout and socket error diagnostics
+  static Future<dynamic> _executeRequest(Future<http.Response> Function() requestFn) async {
     try {
-      final uri = _buildUri(endpoint, queryParams);
-      final response = await http.get(uri, headers: _headers).timeout(timeoutDuration);
+      final response = await requestFn().timeout(timeoutDuration);
       return _processResponse(response);
-    } on SocketException {
+    } on SocketException catch (e) {
+      final osDetail = e.osError != null
+          ? '${e.osError!.message} (kode ${e.osError!.errorCode})'
+          : e.message;
       throw ApiException(
-        'Tidak dapat terhubung ke server backend (${ApiConstants.baseUrl}). Pastikan backend Node.js sedang berjalan.',
+        'Tidak dapat terhubung ke server backend (${ApiConstants.baseUrl}). Detail: $osDetail',
       );
     } catch (e) {
       if (e is ApiException) rethrow;
       throw ApiException('Terjadi kendala jaringan: ${e.toString()}');
     }
+  }
+
+  // GET Request
+  static Future<dynamic> asyncGet(String endpoint, [Map<String, dynamic>? queryParams]) {
+    final uri = _buildUri(endpoint, queryParams);
+    return _executeRequest(() => http.get(uri, headers: _headers));
   }
 
   // POST Request
-  static Future<dynamic> asyncPost(String endpoint, Map<String, dynamic> body) async {
-    try {
-      final uri = _buildUri(endpoint);
-      final response = await http
-          .post(uri, headers: _headers, body: jsonEncode(body))
-          .timeout(timeoutDuration);
-      return _processResponse(response);
-    } on SocketException {
-      throw ApiException(
-        'Gagal mengirim data. Pastikan server backend MindTrack aktif.',
-      );
-    } catch (e) {
-      if (e is ApiException) rethrow;
-      throw ApiException('Terjadi kendala jaringan: ${e.toString()}');
-    }
+  static Future<dynamic> asyncPost(String endpoint, Map<String, dynamic> body) {
+    final uri = _buildUri(endpoint);
+    return _executeRequest(() => http.post(uri, headers: _headers, body: jsonEncode(body)));
   }
 
   // PUT Request
-  static Future<dynamic> asyncPut(String endpoint, Map<String, dynamic> body) async {
-    try {
-      final uri = _buildUri(endpoint);
-      final response = await http
-          .put(uri, headers: _headers, body: jsonEncode(body))
-          .timeout(timeoutDuration);
-      return _processResponse(response);
-    } on SocketException {
-      throw ApiException(
-        'Gagal memperbarui data. Periksa koneksi backend.',
-      );
-    } catch (e) {
-      if (e is ApiException) rethrow;
-      throw ApiException('Terjadi kendala jaringan: ${e.toString()}');
-    }
+  static Future<dynamic> asyncPut(String endpoint, Map<String, dynamic> body) {
+    final uri = _buildUri(endpoint);
+    return _executeRequest(() => http.put(uri, headers: _headers, body: jsonEncode(body)));
   }
 
   // DELETE Request
-  static Future<dynamic> asyncDelete(String endpoint) async {
-    try {
-      final uri = _buildUri(endpoint);
-      final response = await http.delete(uri, headers: _headers).timeout(timeoutDuration);
-      return _processResponse(response);
-    } on SocketException {
-      throw ApiException(
-        'Gagal menghapus data. Periksa koneksi backend.',
-      );
-    } catch (e) {
-      if (e is ApiException) rethrow;
-      throw ApiException('Terjadi kendala jaringan: ${e.toString()}');
-    }
+  static Future<dynamic> asyncDelete(String endpoint) {
+    final uri = _buildUri(endpoint);
+    return _executeRequest(() => http.delete(uri, headers: _headers));
   }
 
   static dynamic _processResponse(http.Response response) {
