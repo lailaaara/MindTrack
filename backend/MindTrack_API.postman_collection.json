@@ -1,0 +1,289 @@
+{
+  "info": {
+    "name": "MindTrack RESTful API",
+    "_postman_id": "mindtrack-api-collection-v1",
+    "description": "Koleksi Postman untuk pengujian RESTful API MindTrack (Praktikum Pemrograman Perangkat Bergerak)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "health"]
+        }
+      }
+    },
+    {
+      "name": "Focus Sessions",
+      "item": [
+        {
+          "name": "Get All Sessions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sessions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Create Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activity_name\": \"Mengerjakan Laporan PPB\",\n  \"duration_minutes\": 35,\n  \"target_duration_minutes\": 30,\n  \"concentration_level\": 5,\n  \"notes\": \"Sangat lancar dan fokus penuh\",\n  \"status\": \"completed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sessions",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sessions"]
+            }
+          }
+        },
+        {
+          "name": "Get Session By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sessions/22222222-2222-2222-2222-222222222201",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sessions", "22222222-2222-2222-2222-222222222201"]
+            }
+          }
+        },
+        {
+          "name": "Update Session",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activity_name\": \"Slicing UI Home MindTrack (Updated)\",\n  \"notes\": \"Catatan sesi telah diperbarui melalui API\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sessions/22222222-2222-2222-2222-222222222201",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sessions", "22222222-2222-2222-2222-222222222201"]
+            }
+          }
+        },
+        {
+          "name": "Delete Session",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sessions/22222222-2222-2222-2222-222222222204",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sessions", "22222222-2222-2222-2222-222222222204"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Habits",
+      "item": [
+        {
+          "name": "Get All Habits",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/habits",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habits"]
+            }
+          }
+        },
+        {
+          "name": "Create Habit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Minum Air Putih 2 Liter\",\n  \"description\": \"Menjaga hidrasi harian\",\n  \"target_count\": 1,\n  \"frequency\": \"daily\",\n  \"category\": \"Kesehatan\",\n  \"color\": \"#0284C7\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/habits",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habits"]
+            }
+          }
+        },
+        {
+          "name": "Get Habit By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/habits/11111111-1111-1111-1111-111111111101",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habits", "11111111-1111-1111-1111-111111111101"]
+            }
+          }
+        },
+        {
+          "name": "Update Habit",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Belajar Pemrograman Flutter Lanjutan\",\n  \"description\": \"Mendalami Provider & REST API integration\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/habits/11111111-1111-1111-1111-111111111101",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habits", "11111111-1111-1111-1111-111111111101"]
+            }
+          }
+        },
+        {
+          "name": "Delete Habit",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/habits/11111111-1111-1111-1111-111111111104",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habits", "11111111-1111-1111-1111-111111111104"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Habit Logs",
+      "item": [
+        {
+          "name": "Get Habit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/habit-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habit-logs"]
+            }
+          }
+        },
+        {
+          "name": "Toggle or Check Habit",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"habit_id\": \"11111111-1111-1111-1111-111111111101\",\n  \"toggle\": true,\n  \"notes\": \"Dicatat dari aplikasi\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/habit-logs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "habit-logs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "item": [
+        {
+          "name": "Get Productivity Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/statistics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "statistics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Mahasiswa PPB Hebat\",\n  \"bio\": \"Fokus konsisten membangun aplikasi berkualitas tinggi.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/profile",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "profile"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+
