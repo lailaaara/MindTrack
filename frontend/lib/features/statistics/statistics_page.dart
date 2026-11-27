@@ -37,29 +37,29 @@ class _StatisticsPageState extends State<StatisticsPage> {
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
-        title: const Text('Pengaturan Server Backend', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+        title: Text('Pengaturan Server Backend', style: TextStyle(color: AppColors.textPrimary, fontSize: 18, fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Pilih atau masukkan alamat IP backend Express.js:',
               style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
             ),
             const SizedBox(height: 14),
             TextField(
               controller: controller,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
               decoration: InputDecoration(
                 filled: true,
                 fillColor: AppColors.surfaceLight,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
-                focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.accentCoral)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
+                focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(12)), borderSide: BorderSide(color: AppColors.accentCoral)),
                 hintText: ApiConstants.defaultBaseUrl,
-                hintStyle: const TextStyle(color: AppColors.textMuted),
+                hintStyle: TextStyle(color: AppColors.textMuted),
               ),
             ),
             const SizedBox(height: 12),
@@ -77,7 +77,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+            child: Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             onPressed: () {
@@ -108,8 +108,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Widget _buildPresetChip(String label, String url, TextEditingController controller) {
     return ActionChip(
       backgroundColor: AppColors.surfaceLight,
-      side: const BorderSide(color: AppColors.border),
-      label: Text(label, style: const TextStyle(fontSize: 11, color: Colors.white70)),
+      side: BorderSide(color: AppColors.border),
+      label: Text(label, style: TextStyle(fontSize: 11, color: AppColors.textSecondary)),
       onPressed: () {
         controller.text = url;
       },
@@ -118,6 +118,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: AppGradientBackground(
@@ -141,7 +142,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
                     final summary = provider.summary;
                     if (summary == null) {
-                      return const Center(
+                      return Center(
                         child: Text(
                           'Data statistik belum tersedia.',
                           style: TextStyle(color: AppColors.textSecondary),
@@ -160,12 +161,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             // 1. "Hari Ini" Section
-                            const Text(
+                            Text(
                               'Hari Ini',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: AppColors.textPrimary,
                                 letterSpacing: -0.3,
                               ),
                             ),
@@ -194,12 +195,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                             const SizedBox(height: 24),
 
                             // 2. "Progres Fokus Anda" Section 1: Focus Journey with Golden Amber Bar Chart
-                            const Text(
+                            Text(
                               'Progres Fokus Anda',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: AppColors.textPrimary,
                                 letterSpacing: -0.3,
                               ),
                             ),
@@ -208,12 +209,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
                             const SizedBox(height: 24),
 
                             // 3. "Evaluasi Produktivitas" Section 2
-                            const Text(
+                            Text(
                               'Evaluasi & Kepatuhan',
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w700,
-                                color: Colors.white,
+                                color: AppColors.textPrimary,
                                 letterSpacing: -0.3,
                               ),
                             ),
@@ -246,7 +247,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               border: Border.all(color: AppColors.border.withAlpha(100)),
             ),
             child: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+              icon: Icon(Icons.arrow_back, color: AppColors.textPrimary, size: 20),
               tooltip: 'Kembali',
               onPressed: () {
                 if (Navigator.canPop(context)) {
@@ -257,17 +258,17 @@ class _StatisticsPageState extends State<StatisticsPage> {
               },
             ),
           ),
-          const Text(
+          Text(
             'Statistik & Status',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: AppColors.textPrimary,
               letterSpacing: -0.2,
             ),
           ),
           IconButton(
-            icon: const Icon(Icons.refresh_rounded, color: Colors.white70, size: 22),
+            icon: Icon(Icons.refresh_rounded, color: AppColors.textSecondary, size: 22),
             tooltip: 'Segarkan Data',
             onPressed: () => context.read<StatisticProvider>().fetchStatistics(),
           ),
@@ -285,10 +286,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
     // Border harus seragam agar kompatibel dengan borderRadius; garis aksen opsional diletakkan di dalam ClipRRect.
     return Container(
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF162B23), Color(0xFF11211B)],
+          colors: AppColors.isDark
+              ? const [Color(0xFF162B23), Color(0xFF11211B)]
+              : const [Color(0xFFFFFFFF), Color(0xFFF3F8F5)],
         ),
         borderRadius: BorderRadius.circular(22),
         border: Border.all(color: AppColors.border, width: 1.2),
@@ -300,7 +303,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               offset: const Offset(0, 4),
             ),
           BoxShadow(
-            color: Colors.black.withAlpha(50),
+            color: Colors.black.withAlpha(AppColors.isDark ? 50 : 16),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -333,7 +336,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       Flexible(
                         child: Text(
                           title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 13,
                             color: AppColors.textSecondary,
                             fontWeight: FontWeight.w600,
@@ -360,17 +363,17 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   const SizedBox(height: 8),
                   Text(
                     value,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w800,
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       letterSpacing: -0.5,
                     ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     subtitle,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
                       color: AppColors.textMuted,
                       fontWeight: FontWeight.w500,
@@ -394,7 +397,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         border: Border.all(color: AppColors.border, width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(60),
+            color: Colors.black.withAlpha(AppColors.isDark ? 60 : 16),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
@@ -404,12 +407,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Header: Title
-          const Text(
+          Text(
             'Tren Fokus Mingguan',
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: AppColors.textPrimary,
             ),
           ),
           const SizedBox(height: 24),
@@ -433,7 +436,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
         border: Border.all(color: AppColors.border, width: 1.2),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withAlpha(60),
+            color: Colors.black.withAlpha(AppColors.isDark ? 60 : 16),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
@@ -446,18 +449,18 @@ class _StatisticsPageState extends State<StatisticsPage> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
+              Text(
                 'Evaluasi Produktivitas',
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
-                  color: Colors.white,
+                  color: AppColors.textPrimary,
                 ),
               ),
               const SizedBox(height: 3),
               Text(
                 'Fokus & capaian kebiasaan (${summary.habitCompletionPercentage}%)',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 12,
                   color: AppColors.textSecondary,
                 ),
@@ -491,8 +494,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     children: [
                       Text(
                         '${summary.todayCompletedHabitsCount} dari ${summary.activeHabitsCount} Kebiasaan Selesai',
-                        style: const TextStyle(
-                          color: Colors.white,
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
                           fontWeight: FontWeight.w700,
                           fontSize: 14,
                         ),
@@ -500,7 +503,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       const SizedBox(height: 3),
                       Text(
                         'Target kepatuhan hari ini tercapai ${summary.habitCompletionPercentage}%',
-                        style: const TextStyle(
+                        style: TextStyle(
                           color: AppColors.textSecondary,
                           fontSize: 12,
                         ),
@@ -514,7 +517,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
           const SizedBox(height: 18),
 
           // Concentration distribution rating bars
-          const Text(
+          Text(
             'Distribusi Tingkat Konsentrasi',
             style: TextStyle(
               fontSize: 13,
@@ -537,7 +540,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       width: 55,
                       child: Row(
                         children: [
-                          Text('$rating', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
+                          Text('$rating', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700, fontSize: 13)),
                           const SizedBox(width: 4),
                           const Icon(Icons.star_rounded, size: 15, color: AppColors.accentGolden),
                         ],
@@ -566,7 +569,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       child: Text(
                         '$count',
                         textAlign: TextAlign.end,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 12,
                           color: AppColors.textMuted,
@@ -585,7 +588,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   Widget _buildBarChart(List<DailyTrendItem> trend) {
     if (trend.isEmpty) {
-      return const Center(
+      return Center(
         child: Text('Belum ada data mingguan', style: TextStyle(color: AppColors.textSecondary)),
       );
     }
@@ -606,8 +609,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
               final item = trend[group.x.toInt()];
               return BarTooltipItem(
                 '${item.day}\n${rod.toY.round()} menit',
-                const TextStyle(
-                  color: Colors.white,
+                TextStyle(
+                  color: AppColors.textPrimary,
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
                 ),
@@ -629,7 +632,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     padding: const EdgeInsets.only(top: 8),
                     child: Text(
                       trend[idx].day,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
@@ -647,13 +650,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
               reservedSize: 28,
               getTitlesWidget: (value, meta) {
                 if (value == 0) {
-                  return const Text('0m', style: TextStyle(color: AppColors.textMuted, fontSize: 10));
+                  return Text('0m', style: TextStyle(color: AppColors.textMuted, fontSize: 10));
                 }
                 if (value >= 60 && value % 60 == 0) {
-                  return Text('${value ~/ 60}h', style: const TextStyle(color: AppColors.textMuted, fontSize: 10));
+                  return Text('${value ~/ 60}h', style: TextStyle(color: AppColors.textMuted, fontSize: 10));
                 }
                 if (value == (maxY * 0.5).roundToDouble()) {
-                  return Text('${value.toInt()}m', style: const TextStyle(color: AppColors.textMuted, fontSize: 10));
+                  return Text('${value.toInt()}m', style: TextStyle(color: AppColors.textMuted, fontSize: 10));
                 }
                 return const SizedBox();
               },
@@ -664,7 +667,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
           show: true,
           drawVerticalLine: false,
           horizontalInterval: maxY / 4 > 0 ? maxY / 4 : 15,
-          getDrawingHorizontalLine: (value) => const FlLine(
+          getDrawingHorizontalLine: (value) => FlLine(
             color: AppColors.border,
             strokeWidth: 0.8,
             dashArray: [4, 4],
@@ -730,21 +733,21 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 child: const Icon(Icons.wifi_off_rounded, size: 40, color: AppColors.error),
               ),
               const SizedBox(height: 16),
-              const Text(
+              Text(
                 'Gagal Terhubung ke Backend',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Colors.white),
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
               ),
               const SizedBox(height: 8),
               Text(
                 provider.errorMessage ?? 'Periksa koneksi server.',
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
               ),
               const SizedBox(height: 12),
               Text(
                 'Target URL: ${ApiConstants.baseUrl}',
-                style: const TextStyle(color: AppColors.accentMint, fontSize: 12, fontFamily: 'monospace'),
+                style: TextStyle(color: AppColors.accentMintText, fontSize: 12, fontFamily: 'monospace'),
               ),
               const SizedBox(height: 20),
               Row(
@@ -753,10 +756,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     child: OutlinedButton(
                       onPressed: _showServerConfigDialog,
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppColors.border),
+                        side: BorderSide(color: AppColors.border),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                       ),
-                      child: const Text('Ubah IP', style: TextStyle(color: Colors.white)),
+                      child: Text('Ubah IP', style: TextStyle(color: AppColors.textPrimary)),
                     ),
                   ),
                   const SizedBox(width: 12),

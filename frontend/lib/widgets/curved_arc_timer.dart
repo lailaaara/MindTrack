@@ -75,6 +75,8 @@ class _CurvedArcTimerState extends State<CurvedArcTimer> with TickerProviderStat
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
+    final isDark = AppColors.isDark;
     return AnimatedBuilder(
       animation: Listenable.merge([_rotationController, _pulseAnimation]),
       builder: (context, child) {
@@ -100,6 +102,7 @@ class _CurvedArcTimerState extends State<CurvedArcTimer> with TickerProviderStat
                       rotationAngle: rotationAngle,
                       pulse: widget.isRunning ? pulse : 0.0,
                       isRunning: widget.isRunning,
+                      isDark: isDark,
                     ),
                   );
                 },
@@ -111,17 +114,17 @@ class _CurvedArcTimerState extends State<CurvedArcTimer> with TickerProviderStat
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF0D1E17).withAlpha(190),
+                    color: (isDark ? const Color(0xFF0D1E17) : Colors.white).withAlpha(210),
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
                       color: widget.isRunning
-                          ? AppColors.accentMint.withAlpha(90)
-                          : AppColors.border.withAlpha(120),
+                          ? AppColors.accentMintText.withAlpha(110)
+                          : AppColors.border.withAlpha(140),
                       width: 1.0,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withAlpha(100),
+                        color: Colors.black.withAlpha(isDark ? 100 : 18),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -133,17 +136,18 @@ class _CurvedArcTimerState extends State<CurvedArcTimer> with TickerProviderStat
                       fontSize: widget.size * 0.10,
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.5,
-                      color: Colors.white,
+                      color: AppColors.textPrimary,
                       fontFeatures: const [FontFeature.tabularFigures()],
                       shadows: [
-                        Shadow(
-                          color: Colors.black.withAlpha(160),
-                          blurRadius: 8,
-                          offset: const Offset(0, 2),
-                        ),
+                        if (isDark)
+                          Shadow(
+                            color: Colors.black.withAlpha(160),
+                            blurRadius: 8,
+                            offset: const Offset(0, 2),
+                          ),
                         if (widget.isRunning)
                           Shadow(
-                            color: AppColors.accentMint.withAlpha(90),
+                            color: AppColors.accentMintText.withAlpha(80),
                             blurRadius: 10,
                           ),
                       ],
@@ -164,12 +168,14 @@ class _HourglassOrbitPainter extends CustomPainter {
   final double rotationAngle;
   final double pulse;
   final bool isRunning;
+  final bool isDark;
 
   _HourglassOrbitPainter({
     required this.progress,
     required this.rotationAngle,
     required this.pulse,
     required this.isRunning,
+    required this.isDark,
   });
 
   @override
@@ -202,7 +208,7 @@ class _HourglassOrbitPainter extends CustomPainter {
     // 2. Base Orbital Ring Track (Enclosing the Hourglass)
     // ==========================================
     final baseTrackPaint = Paint()
-      ..color = const Color(0xFF162D24)
+      ..color = isDark ? const Color(0xFF162D24) : const Color(0xFFE0ECE6)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 4.0;
     canvas.drawCircle(center, trackRadius, baseTrackPaint);
@@ -364,7 +370,8 @@ class _HourglassOrbitPainter extends CustomPainter {
     glassPath.close();
 
     // Fill semi-translucent glass interior
-    final glassFillPaint = Paint()..color = Colors.white.withAlpha(16);
+    final glassFillPaint = Paint()
+      ..color = (isDark ? Colors.white : const Color(0xFF0F766E)).withAlpha(18);
     canvas.drawPath(glassPath, glassFillPaint);
 
     // Clip to glass interior to paint sand
@@ -449,16 +456,16 @@ class _HourglassOrbitPainter extends CustomPainter {
 
     canvas.restore(); // End sand clip
 
-    // Glass Outline with Pure White / Light Sheen
+    // Glass Outline with Pure White / Light Sheen or Dark Forest Slate in Light Mode
     final glassOutlinePaint = Paint()
-      ..color = Colors.white.withAlpha(200)
+      ..color = (isDark ? Colors.white : const Color(0xFF1E3A30)).withAlpha(200)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.6;
     canvas.drawPath(glassPath, glassOutlinePaint);
 
     // Top Cap & Bottom Base Plates (horizontal wooden/metallic bars)
     final platePaint = Paint()
-      ..color = Colors.white.withAlpha(235)
+      ..color = (isDark ? Colors.white : const Color(0xFF0F241D)).withAlpha(235)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 3.6;
@@ -472,6 +479,7 @@ class _HourglassOrbitPainter extends CustomPainter {
     return oldDelegate.progress != progress ||
         oldDelegate.rotationAngle != rotationAngle ||
         oldDelegate.pulse != pulse ||
-        oldDelegate.isRunning != isRunning;
+        oldDelegate.isRunning != isRunning ||
+        oldDelegate.isDark != isDark;
   }
 }

@@ -5,6 +5,7 @@ import 'providers/focus_provider.dart';
 import 'providers/habit_provider.dart';
 import 'providers/profile_provider.dart';
 import 'providers/statistic_provider.dart';
+import 'providers/theme_provider.dart';
 import 'main_nav_scaffold.dart';
 
 void main() {
@@ -19,16 +20,23 @@ class MindTrackApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
         ChangeNotifierProvider(create: (_) => FocusProvider()),
         ChangeNotifierProvider(create: (_) => HabitProvider()),
         ChangeNotifierProvider(create: (_) => StatisticProvider()),
         ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ],
-      child: MaterialApp(
-        title: 'MindTrack',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.lightTheme,
-        home: const MainNavScaffold(),
+      child: Consumer<ThemeProvider>(
+        builder: (context, themeProvider, _) {
+          return MaterialApp(
+            title: 'MindTrack',
+            debugShowCheckedModeBanner: false,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeProvider.themeMode,
+            home: MainNavScaffold(),
+          );
+        },
       ),
     );
   }

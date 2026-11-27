@@ -21,6 +21,7 @@ class MainNavScaffold extends StatefulWidget {
 class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingObserver {
   int _currentIndex = 0;
   bool _isDialogShowing = false;
+  bool _hasRecordedBackgroundDistraction = false;
   FocusProvider? _focusProvider;
 
   @override
@@ -69,9 +70,9 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
           backgroundColor: AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
-            side: const BorderSide(color: AppColors.border, width: 1.2),
+            side: BorderSide(color: AppColors.border, width: 1.2),
           ),
-          title: const Text(
+          title: Text(
             'Sesi Selesai! 🎉',
             style: TextStyle(fontWeight: FontWeight.w700, color: AppColors.textPrimary),
           ),
@@ -82,12 +83,12 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
               children: [
                 Text(
                   'Aktivitas: ${provider.currentActivityName}',
-                  style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: AppColors.textPrimary),
+                  style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14, color: AppColors.textPrimary),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   'Durasi tercatat: ${DateFormatter.formatMinutes((provider.elapsedSeconds / 60).ceil())}',
-                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                  style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
                 ),
                 if (provider.distractionCount > 0) ...[
                   const SizedBox(height: 8),
@@ -112,7 +113,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                   ),
                 ],
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Tingkat konsentrasi Anda:',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.textPrimary),
                 ),
@@ -136,7 +137,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                   }),
                 ),
                 const SizedBox(height: 16),
-                const Text(
+                Text(
                   'Catatan sesi:',
                   style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.textPrimary),
                 ),
@@ -144,7 +145,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                 TextField(
                   controller: notesController,
                   maxLines: 2,
-                  style: const TextStyle(color: Colors.white),
+                  style: TextStyle(color: AppColors.textPrimary),
                   decoration: const InputDecoration(
                     hintText: 'Contoh: Sangat fokus menyelesaikan tugas praktikum...',
                   ),
@@ -159,7 +160,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                 Navigator.pop(ctx);
                 _isDialogShowing = false;
               },
-              child: const Text('Abaikan', style: TextStyle(color: AppColors.textSecondary)),
+              child: Text('Abaikan', style: TextStyle(color: AppColors.textSecondary)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentCoral),
@@ -175,7 +176,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                 );
                 if (saved != null) {
                   messenger.showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: AppColors.surface,
                       content: Text(
                         'Sesi fokus berhasil disimpan ke database! 🎉',
@@ -200,12 +201,14 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final focusProvider = context.read<FocusProvider>();
 
-    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
-      // User meminimize aplikasi atau berpindah ke aplikasi lain saat timer berjalan
-      if (focusProvider.isRunning) {
+    if (state == AppLifecycleState.paused) {
+      // Catat tepat 1x per sesi keluar ke background (abaikan 'inactive' yang terpicu saat keluar maupun masuk).
+      if (focusProvider.isRunning && !_hasRecordedBackgroundDistraction) {
+        _hasRecordedBackgroundDistraction = true;
         focusProvider.recordDistraction();
       }
     } else if (state == AppLifecycleState.resumed) {
+      _hasRecordedBackgroundDistraction = false;
       // User kembali ke aplikasi MindTrack
       if (focusProvider.hasPendingDistractionAlert && !_isDialogShowing) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -240,7 +243,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: AppColors.border, width: 1.2),
+          side: BorderSide(color: AppColors.border, width: 1.2),
         ),
         title: Column(
           children: [
@@ -258,11 +261,11 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
               ),
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Sesi Fokus Masih Berjalan! ⏱️',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 letterSpacing: -0.3,
@@ -273,7 +276,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Aplikasi sedang mengunci sesi produktivitas Anda. Keluar sekarang akan membatalkan timer konsentrasi yang sedang berjalan.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -322,7 +325,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                   },
                   style: OutlinedButton.styleFrom(
                     foregroundColor: AppColors.error,
-                    side: const BorderSide(color: AppColors.border),
+                    side: BorderSide(color: AppColors.border),
                     padding: const EdgeInsets.symmetric(vertical: 12),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                   ),
@@ -365,7 +368,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: AppColors.border, width: 1.2),
+          side: BorderSide(color: AppColors.border, width: 1.2),
         ),
         title: Column(
           children: [
@@ -383,11 +386,11 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
               ),
             ),
             const SizedBox(height: 14),
-            const Text(
+            Text(
               'Fokus Terganggu! 📵',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.white,
+                color: AppColors.textPrimary,
                 fontWeight: FontWeight.w800,
                 fontSize: 18,
                 letterSpacing: -0.3,
@@ -398,7 +401,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
+            Text(
               'Anda terdeteksi meninggalkan aplikasi MindTrack saat timer sesi fokus sedang aktif.',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -423,8 +426,8 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
                   Expanded(
                     child: Text(
                       'Total Gangguan: ${focusProvider.distractionCount} kali',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: AppColors.textPrimary,
                         fontWeight: FontWeight.w700,
                         fontSize: 14,
                       ),
@@ -434,7 +437,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Tetaplah di dalam aplikasi agar target waktu konsentrasi tercapai secara optimal!',
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -474,6 +477,7 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final focusProvider = context.watch<FocusProvider>();
     final isTimerActive = focusProvider.isRunning || focusProvider.isPaused;
 
@@ -513,15 +517,15 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
         height: 74,
         margin: const EdgeInsets.fromLTRB(20, 0, 20, 16),
         decoration: BoxDecoration(
-          color: const Color(0xFF0D1E18), // Deep Forest Glassmorphic Background
+          color: AppColors.isDark ? const Color(0xFF0D1E18) : Colors.white,
           borderRadius: BorderRadius.circular(36),
           border: Border.all(
-            color: const Color(0xFF1E3A30),
+            color: AppColors.isDark ? const Color(0xFF1E3A30) : const Color(0xFFD6E4DC),
             width: 1.2,
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withAlpha(90),
+              color: Colors.black.withAlpha(AppColors.isDark ? 90 : 25),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -583,7 +587,9 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
           curve: Curves.easeInOut,
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: isSelected ? const Color(0xFF1B382F) : Colors.transparent,
+            color: isSelected
+                ? (AppColors.isDark ? const Color(0xFF1B382F) : const Color(0xFFE2F0E9))
+                : Colors.transparent,
             shape: BoxShape.circle,
             boxShadow: isSelected
                 ? [
@@ -598,7 +604,9 @@ class _MainNavScaffoldState extends State<MainNavScaffold> with WidgetsBindingOb
           child: Icon(
             icon,
             size: 24,
-            color: isSelected ? const Color(0xFF2DD4BF) : const Color(0xFF8DA49D),
+            color: isSelected
+                ? const Color(0xFF2DD4BF)
+                : (AppColors.isDark ? const Color(0xFF8DA49D) : const Color(0xFF64748B)),
           ),
         ),
       ),

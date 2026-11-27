@@ -9,6 +9,7 @@ import '../../providers/focus_provider.dart';
 import '../../providers/habit_provider.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/statistic_provider.dart';
+import '../../providers/theme_provider.dart';
 import '../../widgets/app_gradient_background.dart';
 import '../../widgets/loading_indicator.dart';
 
@@ -55,7 +56,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           backgroundColor: AppColors.surface,
           content: Text('Memproses foto profil...', style: TextStyle(color: AppColors.accentMint)),
           duration: Duration(seconds: 1),
@@ -99,22 +100,22 @@ class _ProfilePageState extends State<ProfilePage> {
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
-        title: const Text('Ubah Profil Pengguna', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+        title: Text('Ubah Profil Pengguna', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 labelText: 'Nama Lengkap',
-                labelStyle: const TextStyle(color: AppColors.textSecondary),
+                labelStyle: TextStyle(color: AppColors.textSecondary),
                 filled: true,
                 fillColor: AppColors.surfaceLight,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.accentCoral)),
               ),
             ),
@@ -122,14 +123,14 @@ class _ProfilePageState extends State<ProfilePage> {
             TextField(
               controller: bioController,
               maxLines: 2,
-              style: const TextStyle(color: Colors.white),
+              style: TextStyle(color: AppColors.textPrimary),
               decoration: InputDecoration(
                 labelText: 'Bio',
-                labelStyle: const TextStyle(color: AppColors.textSecondary),
+                labelStyle: TextStyle(color: AppColors.textSecondary),
                 filled: true,
                 fillColor: AppColors.surfaceLight,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.accentCoral)),
               ),
             ),
@@ -138,7 +139,7 @@ class _ProfilePageState extends State<ProfilePage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+            child: Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentCoral),
@@ -175,32 +176,32 @@ class _ProfilePageState extends State<ProfilePage> {
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
-        title: const Text('Konfigurasi Server API', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+        title: Text('Konfigurasi Server API', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'Gunakan alamat berikut sesuai mode koneksi:',
               style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
             ),
             const SizedBox(height: 8),
-            const Text('• Server Cloud (Rekomendasi): https://backend-plum-psi-36.vercel.app', style: TextStyle(fontSize: 11, color: AppColors.accentMint)),
+            Text('• Server Cloud (Rekomendasi): https://backend-plum-psi-36.vercel.app', style: TextStyle(fontSize: 11, color: AppColors.accentMintText)),
             const Text('• Lokal via USB (ADB Reverse): http://127.0.0.1:5000', style: TextStyle(fontSize: 11, color: AppColors.accentGolden)),
-            const Text('• Android Studio Emulator: http://10.0.2.2:5000', style: TextStyle(fontSize: 11, color: AppColors.textMuted)),
+            Text('• Android Studio Emulator: http://10.0.2.2:5000', style: TextStyle(fontSize: 11, color: AppColors.textMuted)),
             const SizedBox(height: 14),
             TextField(
               controller: urlController,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
               decoration: InputDecoration(
                 labelText: 'Base URL API Backend',
-                labelStyle: const TextStyle(color: AppColors.textSecondary),
+                labelStyle: TextStyle(color: AppColors.textSecondary),
                 filled: true,
                 fillColor: AppColors.surfaceLight,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
-                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.border)),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
+                enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: AppColors.border)),
                 focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: AppColors.accentCoral)),
               ),
             ),
@@ -209,7 +210,7 @@ class _ProfilePageState extends State<ProfilePage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+            child: Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.accentCoral),
@@ -265,6 +266,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: AppGradientBackground(
@@ -285,23 +287,23 @@ class _ProfilePageState extends State<ProfilePage> {
                           border: Border.all(color: AppColors.border.withAlpha(100)),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+                          icon: Icon(Icons.arrow_back, color: AppColors.textPrimary, size: 20),
                           onPressed: () => Navigator.pop(context),
                         ),
                       )
                     else
                       const SizedBox(width: 40),
-                    const Text(
+                    Text(
                       'Profil Pengguna',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.settings_ethernet_rounded, color: AppColors.accentMint, size: 22),
+                      icon: Icon(Icons.settings_ethernet_rounded, color: AppColors.accentMintText, size: 22),
                       tooltip: 'Kelola Alamat IP Server',
                       onPressed: _showApiConfigDialog,
                     ),
@@ -335,7 +337,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               border: Border.all(color: AppColors.border, width: 1.2),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withAlpha(50),
+                                  color: Colors.black.withAlpha(AppColors.isDark ? 50 : 16),
                                   blurRadius: 10,
                                   offset: const Offset(0, 4),
                                 ),
@@ -358,7 +360,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                         backgroundColor: AppColors.surfaceLight,
                                         backgroundImage: _getAvatarImage(profile?.avatarUrl),
                                         child: (profile?.avatarUrl == null || profile!.avatarUrl.isEmpty)
-                                            ? const Icon(Icons.person_rounded, size: 48, color: Colors.white)
+                                            ? Icon(Icons.person_rounded, size: 48, color: AppColors.textSecondary)
                                             : null,
                                       ),
                                     ),
@@ -400,10 +402,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                 Text(
                                   profile?.name ?? 'Mahasiswa PPB',
                                   textAlign: TextAlign.center,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 19,
                                     fontWeight: FontWeight.w800,
-                                    color: Colors.white,
+                                    color: AppColors.textPrimary,
                                     letterSpacing: -0.3,
                                   ),
                                 ),
@@ -419,7 +421,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                     child: Text(
                                       profile.bio,
                                       textAlign: TextAlign.center,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13,
                                         color: AppColors.textSecondary,
                                         fontStyle: FontStyle.italic,
@@ -429,10 +431,10 @@ class _ProfilePageState extends State<ProfilePage> {
                                 ],
                                 const SizedBox(height: 16),
                                 OutlinedButton.icon(
-                                  icon: const Icon(Icons.edit_outlined, size: 16, color: Colors.white),
-                                  label: const Text('Ubah Profil', style: TextStyle(color: Colors.white)),
+                                  icon: Icon(Icons.edit_outlined, size: 16, color: AppColors.textPrimary),
+                                  label: Text('Ubah Profil', style: TextStyle(color: AppColors.textPrimary)),
                                   style: OutlinedButton.styleFrom(
-                                    side: const BorderSide(color: AppColors.border),
+                                    side: BorderSide(color: AppColors.border),
                                     padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
                                   ),
                                   onPressed: () => _showEditProfileDialog(context, provider),
@@ -440,7 +442,76 @@ class _ProfilePageState extends State<ProfilePage> {
                               ],
                             ),
                           ),
-                          const SizedBox(height: 20),
+                          const SizedBox(height: 16),
+
+                          // Theme Settings Card (Poin a)
+                          Consumer<ThemeProvider>(
+                            builder: (context, themeProvider, _) {
+                              return Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surface,
+                                  borderRadius: BorderRadius.circular(22),
+                                  border: Border.all(color: AppColors.border, width: 1.2),
+                                ),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(10),
+                                          decoration: BoxDecoration(
+                                            color: (themeProvider.isDarkMode ? AppColors.accentGolden : AppColors.accentCoral).withAlpha(30),
+                                            borderRadius: BorderRadius.circular(12),
+                                          ),
+                                          child: Icon(
+                                            themeProvider.isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
+                                            color: themeProvider.isDarkMode ? AppColors.accentGolden : AppColors.accentCoral,
+                                            size: 22,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              'Tema Tampilan',
+                                              style: TextStyle(
+                                                fontSize: 15,
+                                                fontWeight: FontWeight.w700,
+                                                color: AppColors.textPrimary,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              themeProvider.isDarkMode ? 'Mode Gelap (Dark Mode)' : 'Mode Terang (Light Mode)',
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: AppColors.textSecondary,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                    Switch(
+                                      value: themeProvider.isDarkMode,
+                                      activeThumbColor: Colors.white,
+                                      activeTrackColor: AppColors.accentCoral,
+                                      inactiveThumbColor: AppColors.accentCoral,
+                                      inactiveTrackColor: AppColors.surfaceLight,
+                                      onChanged: (val) {
+                                        themeProvider.toggleTheme();
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                          const SizedBox(height: 16),
 
                           // App Info Card (Card Koneksi Server telah dihapus sesuai arahan user)
                           Container(
@@ -465,7 +536,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                       child: const Icon(Icons.psychology_alt_rounded, color: AppColors.accentCoral, size: 26),
                                     ),
                                     const SizedBox(width: 14),
-                                    const Column(
+                                    Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
@@ -473,7 +544,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                           style: TextStyle(
                                             fontSize: 17,
                                             fontWeight: FontWeight.w800,
-                                            color: Colors.white,
+                                            color: AppColors.textPrimary,
                                           ),
                                         ),
                                         Text(
@@ -488,14 +559,14 @@ class _ProfilePageState extends State<ProfilePage> {
                                   ],
                                 ),
                                 const SizedBox(height: 16),
-                                const Text(
+                                Text(
                                   'Aplikasi pelacak konsentrasi dan pembangun kebiasaan produktif berbasis riset pola fokus Pomodoro.',
                                   style: TextStyle(fontSize: 13, color: AppColors.textSecondary, height: 1.4),
                                 ),
-                                const Divider(height: 24, color: AppColors.border),
-                                const Text(
+                                Divider(height: 24, color: AppColors.border),
+                                Text(
                                   'Teknologi',
-                                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: Colors.white),
+                                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppColors.textPrimary),
                                 ),
                                 const SizedBox(height: 8),
                                 _buildTechRow('Frontend', 'Flutter, MD3, Provider, FLChart'),
@@ -528,7 +599,7 @@ class _ProfilePageState extends State<ProfilePage> {
             width: 100,
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
                 color: AppColors.textSecondary,
@@ -538,10 +609,10 @@ class _ProfilePageState extends State<ProfilePage> {
           Expanded(
             child: Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
-                color: Colors.white,
+                color: AppColors.textPrimary,
               ),
             ),
           ),

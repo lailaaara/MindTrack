@@ -48,6 +48,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final provider = context.watch<FocusProvider>();
 
     return AppGradientBackground(
@@ -92,7 +93,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'Nama Aktivitas',
                     style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                   ),
@@ -122,19 +123,19 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                           color: AppColors.surfaceVariant,
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.schedule_rounded, color: AppColors.textSecondary, size: 18),
+                        child: Icon(Icons.schedule_rounded, color: AppColors.textSecondary, size: 18),
                       ),
                       const SizedBox(width: 12),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Durasi Sesi',
                             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                           ),
                           Text(
                             'Durasi: $_durationMinutes menit',
-                            style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                           ),
                         ],
                       ),
@@ -224,7 +225,9 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
         duration: const Duration(milliseconds: 200),
         padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 8),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF1E3830) : AppColors.surface,
+          color: isSelected
+              ? (AppColors.isDark ? const Color(0xFF1E3830) : const Color(0xFFE0F2EC))
+              : AppColors.surface,
           borderRadius: BorderRadius.circular(18),
           border: Border.all(
             color: isSelected ? AppColors.accentMint : AppColors.border,
@@ -247,7 +250,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
-                color: isSelected ? AppColors.accentMint : AppColors.textSecondary,
+                color: isSelected ? AppColors.accentMintText : AppColors.textSecondary,
               ),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -255,7 +258,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
             const SizedBox(height: 8),
             Text(
               '$minutes',
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 32,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary,

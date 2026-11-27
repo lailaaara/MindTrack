@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  // Theme Backgrounds (Dark Forest Emerald & Charcoal)
-  static const Color background = Color(0xFF0B1512); // Deep Forest Charcoal
-  static const Color backgroundDark = Color(0xFF08100E);
-  static const Color backgroundLight = Color(0xFF10241E);
+  static bool isDark = true;
 
-  // Surface & Cards (Glassmorphic Dark Slate)
-  static const Color surface = Color(0xFF142520);
-  static const Color surfaceLight = Color(0xFF1A312B);
-  static const Color surfaceVariant = Color(0xFF1D362F);
-  static const Color border = Color(0xFF1E3A30);
-  static const Color divider = Color(0xFF1A332A);
+  // Theme Backgrounds
+  static Color get background => isDark ? const Color(0xFF0B1512) : const Color(0xFFF4F8F6);
+  static Color get backgroundDark => isDark ? const Color(0xFF08100E) : const Color(0xFFE6EFEA);
+  static Color get backgroundLight => isDark ? const Color(0xFF10241E) : const Color(0xFFFFFFFF);
+
+  // Surface & Cards
+  static Color get surface => isDark ? const Color(0xFF142520) : const Color(0xFFFFFFFF);
+  static Color get surfaceLight => isDark ? const Color(0xFF1A312B) : const Color(0xFFEEF5F1);
+  static Color get surfaceVariant => isDark ? const Color(0xFF1D362F) : const Color(0xFFE2EDE7);
+  static Color get border => isDark ? const Color(0xFF1E3A30) : const Color(0xFFD6E4DC);
+  static Color get divider => isDark ? const Color(0xFF1A332A) : const Color(0xFFDFEAE3);
 
   // Primary Accent (Vibrant Coral Orange)
   static const Color accentCoral = Color(0xFFFF6B35);
@@ -21,20 +23,21 @@ class AppColors {
   // Auxiliary Accent (Golden Amber & Emerald Mint)
   static const Color accentGolden = Color(0xFFFBBF24);
   static const Color accentMint = Color(0xFF2DD4BF);
+  static Color get accentMintText => isDark ? accentMint : const Color(0xFF0D9488);
   static const Color accentEmerald = Color(0xFF10B981);
 
   // Legacy mappings for consistency
-  static const Color primary = Color(0xFF142520);
-  static const Color primaryLight = Color(0xFF1A312B);
-  static const Color primaryDark = Color(0xFF0B1512);
-  static const Color accent = Color(0xFFFF6B35);
-  static const Color accentLight = Color(0xFFFF8557);
-  static const Color accentDark = Color(0xFFE5531D);
+  static Color get primary => surface;
+  static Color get primaryLight => surfaceLight;
+  static Color get primaryDark => background;
+  static const Color accent = accentCoral;
+  static const Color accentLight = accentCoralLight;
+  static const Color accentDark = accentCoralDark;
 
   // Typography
-  static const Color textPrimary = Color(0xFFFFFFFF);
-  static const Color textSecondary = Color(0xFF94A3B8);
-  static const Color textMuted = Color(0xFF64748B);
+  static Color get textPrimary => isDark ? const Color(0xFFFFFFFF) : const Color(0xFF0F241D);
+  static Color get textSecondary => isDark ? const Color(0xFF94A3B8) : const Color(0xFF50685D);
+  static Color get textMuted => isDark ? const Color(0xFF64748B) : const Color(0xFF7E968B);
 
   // Feedback Colors
   static const Color success = Color(0xFF10B981);

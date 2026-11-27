@@ -44,17 +44,17 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
-        title: const Text('Hapus Sesi Fokus?', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-        content: const Text(
+        title: Text('Hapus Sesi Fokus?', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+        content: Text(
           'Apakah Anda yakin ingin menghapus data sesi fokus ini? Tindakan ini tidak dapat dibatalkan.',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+            child: Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
@@ -64,7 +64,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
               if (mounted) {
                 if (success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: AppColors.surface,
                       content: Text('Sesi fokus berhasil dihapus', style: TextStyle(color: AppColors.accentMint)),
                     ),
@@ -72,7 +72,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                   Navigator.pop(context);
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: AppColors.surface,
                       content: Text('Gagal menghapus sesi fokus', style: TextStyle(color: AppColors.error)),
                     ),
@@ -89,6 +89,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: AppGradientBackground(
@@ -108,16 +109,16 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                         border: Border.all(color: AppColors.border.withAlpha(100)),
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+                        icon: Icon(Icons.arrow_back, color: AppColors.textPrimary, size: 20),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ),
-                    const Text(
+                    Text(
                       'Detail Sesi Fokus',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -151,7 +152,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text(
+                            Text(
                               'Sesi fokus tidak ditemukan atau telah dihapus.',
                               style: TextStyle(color: AppColors.textSecondary),
                             ),
@@ -217,7 +218,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                                     ),
                                     Text(
                                       DateFormatter.formatShortDate(session.startTime),
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         color: AppColors.textSecondary,
                                         fontSize: 12,
                                       ),
@@ -227,8 +228,8 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                                 const SizedBox(height: 16),
                                 Text(
                                   session.activityName,
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: AppColors.textPrimary,
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: -0.5,
@@ -247,8 +248,8 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                                       const SizedBox(width: 8),
                                       Text(
                                         'Durasi: ${DateFormatter.formatMinutes(session.durationMinutes)}',
-                                        style: const TextStyle(
-                                          color: Colors.white,
+                                        style: TextStyle(
+                                          color: AppColors.textPrimary,
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
                                         ),
@@ -257,7 +258,7 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                                         const Spacer(),
                                         Text(
                                           'Target: ${session.targetDurationMinutes} mnt',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             color: AppColors.textMuted,
                                             fontSize: 12,
                                           ),
@@ -272,12 +273,12 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                           const SizedBox(height: 20),
 
                           // Concentration Info
-                          const Text(
+                          Text(
                             'Informasi Konsentrasi',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -293,39 +294,39 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Tingkat Konsentrasi',
                                       style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
                                     ),
                                     ConcentrationBadge(level: session.concentrationLevel),
                                   ],
                                 ),
-                                const Divider(height: 24, color: AppColors.border),
+                                Divider(height: 24, color: AppColors.border),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    const Text(
+                                    Text(
                                       'Waktu Mulai',
                                       style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
                                     ),
                                     Text(
                                       DateFormatter.formatDateTime(session.startTime),
-                                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Colors.white),
+                                      style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.textPrimary),
                                     ),
                                   ],
                                 ),
                                 if (session.endTime != null) ...[
-                                  const Divider(height: 24, color: AppColors.border),
+                                  Divider(height: 24, color: AppColors.border),
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
-                                      const Text(
+                                      Text(
                                         'Waktu Selesai',
                                         style: TextStyle(color: AppColors.textSecondary, fontSize: 14),
                                       ),
                                       Text(
                                         DateFormatter.formatDateTime(session.endTime!),
-                                        style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: Colors.white),
+                                        style: TextStyle(fontWeight: FontWeight.w600, fontSize: 13, color: AppColors.textPrimary),
                                       ),
                                     ],
                                   ),
@@ -336,12 +337,12 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                           const SizedBox(height: 20),
 
                           // Notes
-                          const Text(
+                          Text(
                             'Catatan Sesi',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -356,13 +357,13 @@ class _FocusSessionDetailPageState extends State<FocusSessionDetailPage> {
                             child: session.notes.isNotEmpty
                                 ? Text(
                                     session.notes,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 14,
                                       height: 1.5,
-                                      color: Colors.white,
+                                      color: AppColors.textPrimary,
                                     ),
                                   )
-                                : const Text(
+                                : Text(
                                     'Tidak ada catatan tambahan untuk sesi ini.',
                                     style: TextStyle(
                                       fontSize: 13,

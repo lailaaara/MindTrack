@@ -18,6 +18,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _titleController;
   late TextEditingController _descController;
+  late TextEditingController _customCategoryController;
   int _targetCount = 1;
   String _frequency = 'daily';
   String _category = 'Belajar';
@@ -47,11 +48,24 @@ class _HabitFormPageState extends State<HabitFormPage> {
     final h = widget.habitToEdit;
     _titleController = TextEditingController(text: h?.title ?? '');
     _descController = TextEditingController(text: h?.description ?? '');
+
     if (h != null) {
       _targetCount = h.targetCount;
       _frequency = h.frequency;
-      _category = h.category;
       _selectedColorHex = h.colorHex;
+
+      // Jika kategori adalah salah satu bawaan selain 'Lainnya'
+      if (_categories.contains(h.category) && h.category != 'Lainnya') {
+        _category = h.category;
+        _customCategoryController = TextEditingController();
+      } else {
+        _category = 'Lainnya';
+        _customCategoryController = TextEditingController(
+          text: h.category == 'Lainnya' ? '' : h.category,
+        );
+      }
+    } else {
+      _customCategoryController = TextEditingController();
     }
   }
 
@@ -59,6 +73,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
   void dispose() {
     _titleController.dispose();
     _descController.dispose();
+    _customCategoryController.dispose();
     super.dispose();
   }
 
@@ -68,6 +83,12 @@ class _HabitFormPageState extends State<HabitFormPage> {
     final provider = context.read<HabitProvider>();
     bool success;
 
+    // Tentukan kategori akhir (Poin c)
+    final customCat = _customCategoryController.text.trim();
+    final finalCategory = (_category == 'Lainnya' && customCat.isNotEmpty)
+        ? customCat
+        : _category;
+
     if (widget.habitToEdit == null) {
       final newHabit = Habit(
         id: '',
@@ -76,7 +97,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
         description: _descController.text.trim(),
         targetCount: _targetCount,
         frequency: _frequency,
-        category: _category,
+        category: finalCategory,
         colorHex: _selectedColorHex,
         isActive: true,
         completedToday: false,
@@ -93,7 +114,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
           'description': _descController.text.trim(),
           'target_count': _targetCount,
           'frequency': _frequency,
-          'category': _category,
+          'category': finalCategory,
           'color': _selectedColorHex,
         },
       );
@@ -126,6 +147,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final isEditing = widget.habitToEdit != null;
 
     return Scaffold(
@@ -147,16 +169,16 @@ class _HabitFormPageState extends State<HabitFormPage> {
                         border: Border.all(color: AppColors.border.withAlpha(100)),
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+                        icon: Icon(Icons.arrow_back, color: AppColors.textPrimary, size: 20),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ),
                     Text(
                       isEditing ? 'Ubah Kebiasaan' : 'Tambah Kebiasaan',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -185,23 +207,23 @@ class _HabitFormPageState extends State<HabitFormPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'Nama Kebiasaan',
-                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Colors.white),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 8),
                               TextFormField(
                                 controller: _titleController,
-                                style: const TextStyle(color: Colors.white),
+                                style: TextStyle(color: AppColors.textPrimary),
                                 decoration: InputDecoration(
                                   filled: true,
                                   fillColor: AppColors.surfaceLight,
                                   hintText: 'Contoh: Belajar Pemrograman Flutter...',
-                                  hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-                                  prefixIcon: const Icon(Icons.check_box_outlined, color: AppColors.textSecondary, size: 20),
-                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.accentCoral)),
+                                  hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                                  prefixIcon: Icon(Icons.check_box_outlined, color: AppColors.textSecondary, size: 20),
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)), borderSide: BorderSide(color: AppColors.accentCoral)),
                                 ),
                                 validator: (val) {
                                   if (val == null || val.trim().isEmpty) {
@@ -211,23 +233,23 @@ class _HabitFormPageState extends State<HabitFormPage> {
                                 },
                               ),
                               const SizedBox(height: 16),
-                              const Text(
+                              Text(
                                 'Deskripsi (Opsional)',
-                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Colors.white),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 8),
                               TextFormField(
                                 controller: _descController,
                                 maxLines: 2,
-                                style: const TextStyle(color: Colors.white),
+                                style: TextStyle(color: AppColors.textPrimary),
                                 decoration: InputDecoration(
                                   filled: true,
                                   fillColor: AppColors.surfaceLight,
                                   hintText: 'Target harian atau catatan pengingat kebiasaan...',
-                                  hintStyle: const TextStyle(color: AppColors.textMuted, fontSize: 13),
-                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.accentCoral)),
+                                  hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)), borderSide: BorderSide(color: AppColors.accentCoral)),
                                 ),
                               ),
                             ],
@@ -246,22 +268,22 @@ class _HabitFormPageState extends State<HabitFormPage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
+                              Text(
                                 'Kategori',
-                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Colors.white),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 8),
                               DropdownButtonFormField<String>(
-                                initialValue: _categories.contains(_category) ? _category : _categories.first,
-                                dropdownColor: AppColors.surfaceVariant,
-                                style: const TextStyle(color: Colors.white, fontSize: 14),
+                                initialValue: _categories.contains(_category) ? _category : 'Lainnya',
+                                dropdownColor: AppColors.surface,
+                                style: TextStyle(color: AppColors.textPrimary, fontSize: 14),
                                 decoration: InputDecoration(
                                   filled: true,
                                   fillColor: AppColors.surfaceLight,
-                                  prefixIcon: const Icon(Icons.category_outlined, color: AppColors.textSecondary, size: 20),
-                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.border)),
-                                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: AppColors.accentCoral)),
+                                  prefixIcon: Icon(Icons.category_outlined, color: AppColors.textSecondary, size: 20),
+                                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                  focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)), borderSide: BorderSide(color: AppColors.accentCoral)),
                                 ),
                                 items: _categories.map((c) {
                                   return DropdownMenuItem(value: c, child: Text(c));
@@ -270,10 +292,38 @@ class _HabitFormPageState extends State<HabitFormPage> {
                                   if (val != null) setState(() => _category = val);
                                 },
                               ),
+
+                              // Poin c: Input kategori kustom jika memilih "Lainnya"
+                              if (_category == 'Lainnya') ...[
+                                const SizedBox(height: 12),
+                                TextFormField(
+                                  controller: _customCategoryController,
+                                  style: TextStyle(color: AppColors.textPrimary),
+                                  decoration: InputDecoration(
+                                    filled: true,
+                                    fillColor: AppColors.surfaceLight,
+                                    labelText: 'Kategori Kustom Anda',
+                                    labelStyle: TextStyle(color: AppColors.textSecondary, fontSize: 13),
+                                    hintText: 'Contoh: Olahraga, Musik, Ibadah...',
+                                    hintStyle: TextStyle(color: AppColors.textMuted, fontSize: 13),
+                                    prefixIcon: const Icon(Icons.edit_note_rounded, color: AppColors.accentCoral, size: 20),
+                                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                    enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: AppColors.border)),
+                                    focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.all(Radius.circular(14)), borderSide: BorderSide(color: AppColors.accentCoral, width: 1.8)),
+                                  ),
+                                  validator: (val) {
+                                    if (_category == 'Lainnya' && (val == null || val.trim().isEmpty)) {
+                                      return 'Silakan masukkan nama kategori Anda';
+                                    }
+                                    return null;
+                                  },
+                                ),
+                              ],
+
                               const SizedBox(height: 16),
-                              const Text(
+                              Text(
                                 'Target Harian (Kali)',
-                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Colors.white),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 8),
                               Container(
@@ -287,24 +337,24 @@ class _HabitFormPageState extends State<HabitFormPage> {
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     IconButton(
-                                      icon: const Icon(Icons.remove, color: Colors.white),
+                                      icon: Icon(Icons.remove, color: AppColors.textPrimary),
                                       onPressed: _targetCount > 1 ? () => setState(() => _targetCount--) : null,
                                     ),
                                     Text(
                                       '$_targetCount kali per hari',
-                                      style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: Colors.white),
+                                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppColors.textPrimary),
                                     ),
                                     IconButton(
-                                      icon: const Icon(Icons.add, color: Colors.white),
+                                      icon: Icon(Icons.add, color: AppColors.textPrimary),
                                       onPressed: () => setState(() => _targetCount++),
                                     ),
                                   ],
                                 ),
                               ),
                               const SizedBox(height: 16),
-                              const Text(
+                              Text(
                                 'Warna Aksen Kebiasaan',
-                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: Colors.white),
+                                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppColors.textPrimary),
                               ),
                               const SizedBox(height: 12),
                               Row(
@@ -322,7 +372,7 @@ class _HabitFormPageState extends State<HabitFormPage> {
                                         color: color,
                                         shape: BoxShape.circle,
                                         border: Border.all(
-                                          color: isSelected ? Colors.white : Colors.transparent,
+                                          color: isSelected ? AppColors.textPrimary : Colors.transparent,
                                           width: isSelected ? 3 : 1,
                                         ),
                                         boxShadow: isSelected

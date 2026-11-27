@@ -31,17 +31,17 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
         backgroundColor: AppColors.surface,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
-        title: const Text('Hapus Kebiasaan?', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-        content: const Text(
+        title: Text('Hapus Kebiasaan?', style: TextStyle(color: AppColors.textPrimary, fontWeight: FontWeight.w700)),
+        content: Text(
           'Apakah Anda yakin ingin menghapus kebiasaan ini beserta seluruh riwayatnya?',
           style: TextStyle(color: AppColors.textSecondary, fontSize: 13),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
+            child: Text('Batal', style: TextStyle(color: AppColors.textSecondary)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: AppColors.error),
@@ -51,7 +51,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
               if (mounted) {
                 if (success) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: AppColors.surface,
                       content: Text('Kebiasaan berhasil dihapus', style: TextStyle(color: AppColors.accentMint)),
                     ),
@@ -59,7 +59,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                   Navigator.pop(context);
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                       backgroundColor: AppColors.surface,
                       content: Text('Gagal menghapus kebiasaan', style: TextStyle(color: AppColors.error)),
                     ),
@@ -76,6 +76,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: AppGradientBackground(
@@ -95,16 +96,16 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                         border: Border.all(color: AppColors.border.withAlpha(100)),
                       ),
                       child: IconButton(
-                        icon: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
+                        icon: Icon(Icons.arrow_back, color: AppColors.textPrimary, size: 20),
                         onPressed: () => Navigator.pop(context),
                       ),
                     ),
-                    const Text(
+                    Text(
                       'Detail Kebiasaan',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         letterSpacing: -0.2,
                       ),
                     ),
@@ -118,7 +119,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                             border: Border.all(color: AppColors.border.withAlpha(100)),
                           ),
                           child: IconButton(
-                            icon: const Icon(Icons.edit_outlined, color: Colors.white, size: 19),
+                            icon: Icon(Icons.edit_outlined, color: AppColors.textPrimary, size: 19),
                             tooltip: 'Ubah Kebiasaan',
                             onPressed: () {
                               final habit = context.read<HabitProvider>().selectedHabit;
@@ -167,7 +168,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            const Text(
+                            Text(
                               'Kebiasaan tidak ditemukan atau telah dihapus.',
                               style: TextStyle(color: AppColors.textSecondary),
                             ),
@@ -249,8 +250,8 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                 const SizedBox(height: 16),
                                 Text(
                                   habit.title,
-                                  style: const TextStyle(
-                                    color: Colors.white,
+                                  style: TextStyle(
+                                    color: AppColors.textPrimary,
                                     fontSize: 22,
                                     fontWeight: FontWeight.w800,
                                     letterSpacing: -0.5,
@@ -260,7 +261,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                   const SizedBox(height: 8),
                                   Text(
                                     habit.description,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       color: AppColors.textSecondary,
                                       fontSize: 14,
                                       height: 1.4,
@@ -280,8 +281,8 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                       const SizedBox(width: 8),
                                       Text(
                                         'Target: ${habit.targetCount}x per ${habit.frequency == 'daily' ? 'hari' : 'minggu'}',
-                                        style: const TextStyle(
-                                          color: Colors.white,
+                                        style: TextStyle(
+                                          color: AppColors.textPrimary,
                                           fontSize: 13,
                                           fontWeight: FontWeight.w600,
                                         ),
@@ -300,7 +301,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                             child: ElevatedButton.icon(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: habit.completedToday ? AppColors.surfaceVariant : AppColors.accentCoral,
-                                foregroundColor: Colors.white,
+                                foregroundColor: habit.completedToday ? AppColors.textPrimary : Colors.white,
                                 padding: const EdgeInsets.symmetric(vertical: 16),
                                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                               ),
@@ -322,12 +323,12 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                           const SizedBox(height: 24),
 
                           // History Logs
-                          const Text(
+                          Text(
                             'Riwayat Penyelesaian',
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -341,7 +342,7 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                 border: Border.all(color: AppColors.border),
                               ),
                               child: Column(
-                                children: const [
+                                children: [
                                   Icon(Icons.history_toggle_off_rounded, size: 40, color: AppColors.textMuted),
                                   SizedBox(height: 8),
                                   Text(
@@ -368,8 +369,8 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                     const SizedBox(width: 12),
                                     Text(
                                       log.logDate,
-                                      style: const TextStyle(
-                                        color: Colors.white,
+                                      style: TextStyle(
+                                        color: AppColors.textPrimary,
                                         fontWeight: FontWeight.w600,
                                         fontSize: 14,
                                       ),
@@ -377,8 +378,8 @@ class _HabitDetailPageState extends State<HabitDetailPage> {
                                     const Spacer(),
                                     Text(
                                       '${log.completedCount}x selesai',
-                                      style: const TextStyle(
-                                        color: AppColors.accentMint,
+                                      style: TextStyle(
+                                        color: AppColors.accentMintText,
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                       ),

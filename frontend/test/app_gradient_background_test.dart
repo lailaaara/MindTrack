@@ -43,7 +43,7 @@ void main() {
     expect(gradient.end, Alignment.bottomRight);
     expect(
       gradient.colors,
-      const [
+      [
         AppColors.surfaceLight,
         AppColors.backgroundLight,
         AppColors.background,

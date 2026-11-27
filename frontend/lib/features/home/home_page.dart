@@ -56,6 +56,7 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final profileProvider = context.watch<ProfileProvider>();
     final focusProvider = context.watch<FocusProvider>();
     final habitProvider = context.watch<HabitProvider>();
@@ -92,7 +93,7 @@ class _HomePageState extends State<HomePage> {
                           padding: const EdgeInsets.all(2.5),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            gradient: const LinearGradient(
+                            gradient: LinearGradient(
                               colors: [AppColors.accentMint, AppColors.border],
                               begin: Alignment.topLeft,
                               end: Alignment.bottomRight,
@@ -120,14 +121,14 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             Text(
                               'Halo, ${user?.name ?? 'Mahasiswa'}!',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 2),
-                            const Text(
+                            Text(
                               'Mari mulai sesi fokus Anda',
                               style: TextStyle(
                                 fontSize: 12,
@@ -170,7 +171,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ),
                       const SizedBox(width: 14),
-                      const Expanded(
+                      Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -192,11 +193,11 @@ class _HomePageState extends State<HomePage> {
                       ),
                       Container(
                         padding: const EdgeInsets.all(6),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF1A332A),
+                        decoration: BoxDecoration(
+                          color: AppColors.isDark ? const Color(0xFF1A332A) : const Color(0xFFE0F2EC),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.arrow_forward_ios_rounded, size: 11, color: AppColors.accentMint),
+                        child: Icon(Icons.arrow_forward_ios_rounded, size: 11, color: AppColors.accentMintText),
                       ),
                     ],
                   ),
@@ -211,21 +212,25 @@ class _HomePageState extends State<HomePage> {
                     gradient: LinearGradient(
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
-                      colors: isRunning
-                          ? const [Color(0xFF1A382E), Color(0xFF12261F), Color(0xFF0D1C17)]
-                          : const [Color(0xFF152C23), Color(0xFF10221B), Color(0xFF0C1814)],
+                      colors: AppColors.isDark
+                          ? (isRunning
+                              ? const [Color(0xFF1A382E), Color(0xFF12261F), Color(0xFF0D1C17)]
+                              : const [Color(0xFF152C23), Color(0xFF10221B), Color(0xFF0C1814)])
+                          : (isRunning
+                              ? const [Color(0xFFFFFFFF), Color(0xFFECFDF5), Color(0xFFE2F7EE)]
+                              : const [Color(0xFFFFFFFF), Color(0xFFF4F9F7), Color(0xFFEAF3EE)]),
                     ),
                     borderRadius: BorderRadius.circular(28),
                     border: Border.all(
                       color: isRunning
-                          ? AppColors.accentMint.withAlpha(140)
-                          : const Color(0xFF24463A),
+                          ? AppColors.accentMintText.withAlpha(140)
+                          : AppColors.border,
                       width: isRunning ? 1.8 : 1.2,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: (isRunning ? AppColors.accentMint : Colors.black)
-                            .withAlpha(isRunning ? 35 : 65),
+                        color: (isRunning ? AppColors.accentMintText : Colors.black)
+                            .withAlpha(isRunning ? (AppColors.isDark ? 35 : 22) : (AppColors.isDark ? 65 : 18)),
                         blurRadius: isRunning ? 26 : 14,
                         offset: const Offset(0, 8),
                       ),
@@ -244,13 +249,13 @@ class _HomePageState extends State<HomePage> {
                               children: [
                                 Row(
                                   children: [
-                                    const Text(
+                                    Text(
                                       'PROGRES FOKUS',
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w800,
                                         letterSpacing: 1.1,
-                                        color: AppColors.accentMint,
+                                        color: AppColors.accentMintText,
                                       ),
                                     ),
                                     const SizedBox(width: 8),
@@ -259,7 +264,7 @@ class _HomePageState extends State<HomePage> {
                                       style: TextStyle(
                                         fontSize: 12,
                                         fontWeight: FontWeight.w600,
-                                        color: AppColors.accentMint.withAlpha(200),
+                                        color: AppColors.accentMintText.withAlpha(200),
                                       ),
                                     ),
                                     if (isRunning) ...[
@@ -267,16 +272,16 @@ class _HomePageState extends State<HomePage> {
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                                         decoration: BoxDecoration(
-                                          color: AppColors.accentMint.withAlpha(25),
+                                          color: AppColors.accentMintText.withAlpha(25),
                                           borderRadius: BorderRadius.circular(8),
-                                          border: Border.all(color: AppColors.accentMint.withAlpha(90)),
+                                          border: Border.all(color: AppColors.accentMintText.withAlpha(90)),
                                         ),
-                                        child: const Text(
+                                        child: Text(
                                           'LIVE',
                                           style: TextStyle(
                                             fontSize: 9,
                                             fontWeight: FontWeight.w900,
-                                            color: AppColors.accentMint,
+                                            color: AppColors.accentMintText,
                                             letterSpacing: 0.5,
                                           ),
                                         ),
@@ -287,10 +292,10 @@ class _HomePageState extends State<HomePage> {
                                 const SizedBox(height: 3),
                                 Text(
                                   focusProvider.currentActivityName,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
-                                    color: Colors.white,
+                                    color: AppColors.textPrimary,
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -312,7 +317,7 @@ class _HomePageState extends State<HomePage> {
                               ],
                             ),
                             child: IconButton(
-                              icon: const Icon(Icons.settings_rounded, color: AppColors.textSecondary, size: 20),
+                              icon: Icon(Icons.settings_rounded, color: AppColors.textSecondary, size: 20),
                               tooltip: 'Pengaturan Timer Fokus',
                               onPressed: () {
                                 Navigator.push(
@@ -339,12 +344,12 @@ class _HomePageState extends State<HomePage> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0F241C),
+                          color: AppColors.isDark ? const Color(0xFF0F241C) : AppColors.surfaceLight,
                           borderRadius: BorderRadius.circular(32),
-                          border: Border.all(color: const Color(0xFF1E4234)),
+                          border: Border.all(color: AppColors.isDark ? const Color(0xFF1E4234) : AppColors.border),
                           boxShadow: [
                             BoxShadow(
-                              color: Colors.black.withAlpha(80),
+                              color: Colors.black.withAlpha(AppColors.isDark ? 80 : 18),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -387,7 +392,9 @@ class _HomePageState extends State<HomePage> {
                                   gradient: LinearGradient(
                                     colors: isRunning
                                         ? const [Color(0xFFFF7A45), Color(0xFFE5531D)]
-                                        : const [Color(0xFF23614F), Color(0xFF154437)],
+                                        : (AppColors.isDark
+                                            ? const [Color(0xFF23614F), Color(0xFF154437)]
+                                            : const [Color(0xFFE0F2EC), Color(0xFFCDE9DF)]),
                                     begin: Alignment.topLeft,
                                     end: Alignment.bottomRight,
                                   ),
@@ -395,13 +402,13 @@ class _HomePageState extends State<HomePage> {
                                   border: Border.all(
                                     color: isRunning
                                         ? const Color(0xFFFF9A70)
-                                        : AppColors.accentMint.withAlpha(120),
+                                        : AppColors.accentMintText.withAlpha(120),
                                     width: 1.5,
                                   ),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: (isRunning ? AppColors.accentCoral : AppColors.accentMint)
-                                          .withAlpha(isRunning ? 130 : 60),
+                                      color: (isRunning ? AppColors.accentCoral : AppColors.accentMintText)
+                                          .withAlpha(isRunning ? 130 : 45),
                                       blurRadius: isRunning ? 16 : 8,
                                       offset: const Offset(0, 3),
                                     ),
@@ -412,7 +419,7 @@ class _HomePageState extends State<HomePage> {
                                   children: [
                                     Icon(
                                       isRunning ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                                      color: isRunning ? Colors.white : AppColors.accentMint,
+                                      color: isRunning ? Colors.white : AppColors.accentMintText,
                                       size: 26,
                                     ),
                                     const SizedBox(width: 6),
@@ -422,7 +429,7 @@ class _HomePageState extends State<HomePage> {
                                         fontSize: 13,
                                         fontWeight: FontWeight.w900,
                                         letterSpacing: 0.8,
-                                        color: isRunning ? Colors.white : AppColors.accentMint,
+                                        color: isRunning ? Colors.white : AppColors.accentMintText,
                                       ),
                                     ),
                                   ],
@@ -491,7 +498,7 @@ class _HomePageState extends State<HomePage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Text(
+                            Text(
                               'Evaluasi Produktivitas',
                               style: TextStyle(
                                 fontSize: 15,
@@ -502,15 +509,15 @@ class _HomePageState extends State<HomePage> {
                             const SizedBox(height: 2),
                             Text(
                               '${habitProvider.completedTodayCount} dari ${habitProvider.totalHabits} kebiasaan tercapai hari ini',
-                              style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                              style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                             ),
                           ],
                         ),
                       ),
                       Container(
                         padding: const EdgeInsets.all(6),
-                        decoration: const BoxDecoration(
-                          color: Color(0xFF2E1C15),
+                        decoration: BoxDecoration(
+                          color: AppColors.isDark ? const Color(0xFF2E1C15) : const Color(0xFFFFEFE8),
                           shape: BoxShape.circle,
                         ),
                         child: const Icon(Icons.arrow_forward_ios_rounded, size: 11, color: AppColors.accentCoral),
